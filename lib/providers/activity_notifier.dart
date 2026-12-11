@@ -507,7 +507,7 @@ class ActivityNotifier extends ChangeNotifier {
     return result;
   }
 
-  Future<String?> exportActivity() async {
+  Future<Uri?> exportActivity() async {
     final log = await _db.getAllEntries();
     final records = log.map((row) {
       final entry = Map<String, Object?>.from(row);
@@ -525,11 +525,10 @@ class ActivityNotifier extends ChangeNotifier {
 
     final jsonData = jsonEncode(backupData);
 
-    final path = await FilePicker.platform.saveFile(
+    final path = await FilePicker.saveFile(
       dialogTitle: 'Export activity',
       fileName: 'Activity-backup-${timestamp.substring(0, 10)}.json',
-      type: FileType.custom,
-      allowedExtensions: ['json'],
+      mimeType: 'application/json',
       bytes: utf8.encode(jsonData),
     );
 

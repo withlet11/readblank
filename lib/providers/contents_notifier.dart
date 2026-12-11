@@ -581,7 +581,7 @@ class ContentsNotifier extends ChangeNotifier {
     }
   }
 
-  Future<String?> exportContents() async {
+  Future<Uri?> exportContents() async {
     final linkIds = <String>{};
     final normalizedList = _linkList
         .map(_completeEntry)
@@ -598,11 +598,10 @@ class ContentsNotifier extends ChangeNotifier {
 
     final jsonData = jsonEncode(data);
 
-    final path = await FilePicker.platform.saveFile(
+    final path = await FilePicker.saveFile(
       dialogTitle: 'Export contents',
       fileName: 'Contents-backup-${timestamp.substring(0, 10)}.json',
-      type: FileType.custom,
-      allowedExtensions: ['json'],
+      mimeType: 'application/json',
       bytes: utf8.encode(jsonData),
     );
 

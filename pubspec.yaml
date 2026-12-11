@@ -37,7 +37,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   csv: any
   cupertino_icons: any
-  file_picker: ^10.3.10
+  file_picker: ^13.6.1
   flutter_tts: any
   html: any
   http: any

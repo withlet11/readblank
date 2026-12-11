@@ -132,7 +132,7 @@ class _BackupPageState extends State<BackupPage> {
 
     try {
       final contentsNotifier = context.read<ContentsNotifier>();
-      final String? path = await contentsNotifier.exportContents();
+      final Uri? path = await contentsNotifier.exportContents();
 
       if (mounted) {
         showDialog(
@@ -179,16 +179,16 @@ class _BackupPageState extends State<BackupPage> {
     });
 
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['json'],
       );
 
-      if (result != null && result.files.single.path != null) {
+      if (result.single.path != null) {
         if (!mounted) return;
         final contentsNotifier = context.read<ContentsNotifier>();
         int? count = await contentsNotifier.importContents(
-          result.files.single.path!,
+          result.single.path!,
         );
         if (mounted) {
           showDialog(
@@ -244,7 +244,7 @@ class _BackupPageState extends State<BackupPage> {
 
     try {
       final activityNotifier = context.read<ActivityNotifier>();
-      final String? path = await activityNotifier.exportActivity();
+      final Uri? path = await activityNotifier.exportActivity();
 
       if (mounted) {
         showDialog(
@@ -291,16 +291,16 @@ class _BackupPageState extends State<BackupPage> {
     });
 
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['json'],
       );
 
-      if (result != null && result.files.single.path != null) {
+      if (result.single.path != null) {
         if (!mounted) return;
         final activityNotifier = context.read<ActivityNotifier>();
         final count = await activityNotifier.importActivity(
-          result.files.single.path!,
+          result.single.path!,
         );
         if (mounted) {
           showDialog(
